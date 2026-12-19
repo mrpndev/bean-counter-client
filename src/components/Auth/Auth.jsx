@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import "./auth.css";
 
-export default function Auth() {
+export default function Auth({ setToken }) {
+
 	let [isLogin, setIsLogin] = useState(false);
 	let [fullName, setFullName] = useState("");
 	let [email, setEmail] = useState("");
@@ -46,7 +47,8 @@ export default function Auth() {
 			}
 
 			if (data.token) {
-
+				localStorage.setItem("token", data.token)
+				setToken(data.token)
 			} else if (!isLogin) {
 				setIsLogin(true)
 				setPassword("")
